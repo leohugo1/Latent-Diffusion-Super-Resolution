@@ -631,17 +631,16 @@ def tile_sample_conditional(
                 device=device
             )
 
-            # acumula apenas o pedaço válido
+           
             z_accum[:, :, valid_y, valid_x] += z_tile[:, :, :h_valid, :w_valid]
             weight_accum[:, :, valid_y, valid_x] += 1.0
 
 
-    # normaliza pela média ponderada
+
     weight_accum = weight_accum.clamp_min(1e-8)
     H_out, W_out = z_lr_full.shape[2:]
     z_final = z_accum[:, :, :H_out, :W_out] / weight_accum[:, :, :H_out, :W_out]
 
-    # decode final via VAE
     img_final = vae.decode(torch.clamp(z_final * scale, -scale, scale))
     img_final = (img_final.clamp(-1, 1) + 1) / 2.0
 
