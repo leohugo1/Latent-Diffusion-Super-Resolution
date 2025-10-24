@@ -1,0 +1,61 @@
+# ===============================
+# Python e ambiente geral
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.env
+.venv/
+venv/
+build/
+dist/
+*.log
+
+# ===============================
+# Checkpoints e modelos
+# ===============================
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# ===============================
+# Datasets e dados brutos
+# ===============================
+data/
+dataset/
+datasets/
+inputs/
+outputs/
+DIV2K/
+*.jsonl
+*.csv
+*.zip
+*.tar.gz
+
+
+# ===============================
+# Arquivos do sistema
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Arquivos de IDEs e configs locais
+# ===============================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ===============================
+# Checkpoints de treinamento temporários
+# ===============================
+wandb/
+runs/
+logs/
+tensorboard/
